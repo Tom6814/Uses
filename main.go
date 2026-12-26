@@ -225,6 +225,8 @@ func (s *server) staticHandler(staticRoot fs.FS) http.HandlerFunc {
 		}
 		if clean == "index.html" {
 			w.Header().Set("Cache-Control", "no-cache")
+		} else if strings.HasPrefix(clean, "assets/") {
+			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 		} else {
 			w.Header().Set("Cache-Control", "public, max-age=3600")
 		}

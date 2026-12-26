@@ -5,3 +5,5 @@ uses
 /data/admin-token
 /data/*.tmp
 .DS_Store
+web/node_modules/
+web/dist/

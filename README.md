@@ -2,7 +2,7 @@
 
 一个可被 AI 维护的个人技术栈与产品清单网站。
 
-灵感来自 Opuix 的“暖纸感、细分割线、编辑排版、克制动效”，但实现为无框架静态前端 + Go 单二进制后端。页面公开展示技术栈、正在用的 AI 产品、订阅服务与设备；经过 Bearer Token 认证的 AI 客户端可以通过 MCP 直接新增、更新、删除条目。
+界面使用 Glisse 的真实 Liquid Glass React 组件，后端为 Go 单二进制。页面公开展示正在用的 AI 产品、订阅服务、技术栈与设备；经过 Bearer Token 认证的 AI 客户端可以通过 MCP 直接新增、更新、删除条目。
 
 ## 功能
 
@@ -11,15 +11,26 @@
 - MCP endpoint：`POST /mcp`
 - REST 管理接口：`/api/admin/items`
 - JSON 文件原子持久化，无外部数据库
-- Go 单二进制，静态资源嵌入，低内存、低运维
+- Go 单二进制，Vite 构建产物嵌入，低内存、低运维
 - 自动安全响应头、gzip 压缩、明暗主题、移动端适配
 - 首次启动自动生成管理员 Token 并以 `0600` 权限保存
 
 ## 本地运行
 
 ```bash
+cd web
+npm ci
+npm run build
+cd ..
 go run .
 # 打开 http://localhost:8080
+```
+
+前端开发模式：
+
+```bash
+cd web
+npm run dev
 ```
 
 默认配置：

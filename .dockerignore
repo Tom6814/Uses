@@ -3,3 +3,5 @@ data/uses.json
 data/admin-token
 data/*.tmp
 *.log
+web/node_modules
+web/dist
