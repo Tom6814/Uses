@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Silver 的技术栈、AI 产品与正在使用的订阅服务。">
+  <title>Silver Uses — 技术栈与正在使用的产品</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <a class="skip" href="#content">跳到内容</a>
+
+  <header class="chrome" aria-label="站点导航">
+    <a class="brand" href="#top" aria-label="Silver Uses 首页">
+      <span class="brand-mark">S</span>
+      <span class="brand-copy"><strong>Silver</strong><small>uses</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#stack">技术栈</a>
+      <a href="#ai">AI 产品</a>
+      <a href="#subscriptions">订阅</a>
+      <a href="#mcp">MCP</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换明暗主题">
+      <span class="sun" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>Personal operating system</span><time data-updated>正在同步</time></p>
+        <h1>
+          <span>工具不是清单，</span>
+          <em>是长期合作关系。</em>
+        </h1>
+        <p class="hero-bio" data-profile-bio>把减少摩擦、保留控制权、能陪我做完整作品的技术留下来。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#stack">进入清单</a>
+          <a class="button secondary" href="#mcp">让 AI 维护它</a>
+        </div>
+      </div>
+
+      <div class="hero-object" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="uses-mono">USES</div>
+        <div class="floating-note note-a">Go / 单二进制</div>
+        <div class="floating-note note-b">AI-native</div>
+        <div class="floating-note note-c">小屏与穿戴</div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="核心关键词">
+      <div class="ticker-track">
+        <span>Go</span><span>Compose</span><span>TypeScript</span><span>Rust</span><span>AI Agents</span><span>Android Watch</span><span>SQLite</span><span>Self-hosted</span>
+        <span>Go</span><span>Compose</span><span>TypeScript</span><span>Rust</span><span>AI Agents</span><span>Android Watch</span><span>SQLite</span><span>Self-hosted</span>
+      </div>
+    </section>
+
+    <section class="section stack-section" id="stack">
+      <div class="section-head">
+        <span class="section-number">01</span>
+        <div>
+          <p class="section-kicker">The working bench</p>
+          <h2>技术栈</h2>
+        </div>
+        <p>不是“会一点什么”，而是真正反复用来做东西、愿意承担维护成本的组合。</p>
+      </div>
+
+      <div class="stack-layout">
+        <aside class="manifesto">
+          <p>我选择技术的标准很直接：</p>
+          <ol>
+            <li>启动快，反馈快。</li>
+            <li>部署后不需要伺候。</li>
+            <li>能把复杂度留在边界里。</li>
+            <li>三年后仍然容易看懂。</li>
+          </ol>
+        </aside>
+        <div class="stack-board" data-items="stack" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section ai-section" id="ai">
+      <div class="section-head inverted">
+        <span class="section-number">02</span>
+        <div>
+          <p class="section-kicker">AI as colleagues</p>
+          <h2>正在用的 AI 产品</h2>
+        </div>
+        <p>每个 AI 都有自己的位置：有的负责工程执行，有的负责发散，有的负责审阅和第二意见。</p>
+      </div>
+      <div class="ai-rail" data-items="ai" aria-live="polite"></div>
+    </section>
+
+    <section class="section subscription-section" id="subscriptions">
+      <div class="section-head">
+        <span class="section-number">03</span>
+        <div>
+          <p class="section-kicker">Recurring commitments</p>
+          <h2>订阅与持续服务</h2>
+        </div>
+        <p>持续付费或长期依赖的服务，按“是否真的减少了阻力”定期复盘。</p>
+      </div>
+      <div class="ledger-wrap">
+        <div class="ledger-head" aria-hidden="true"><span>Service</span><span>Why it stays</span><span>State</span></div>
+        <div class="ledger" data-items="subscription" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section hardware-section" id="hardware">
+      <div class="section-head compact">
+        <span class="section-number">04</span>
+        <div>
+          <p class="section-kicker">Physical edges</p>
+          <h2>设备与实验场</h2>
+        </div>
+      </div>
+      <div class="hardware-grid" data-items="hardware" aria-live="polite"></div>
+    </section>
+
+    <section class="mcp-section" id="mcp">
+      <div class="mcp-panel">
+        <div class="mcp-copy">
+          <p class="section-kicker">Machine-editable</p>
+          <h2>这个页面可以被 AI 维护。</h2>
+          <p>已通过 MCP 暴露认证工具。把服务地址和 Bearer Token 配给受信任的 AI 客户端后，只需要说：</p>
+          <blockquote>“把 Go 加进我的技术栈，说明我喜欢它单二进制、低内存、适合个人服务。”</blockquote>
+          <p>AI 会调用 <code>add_product</code>，页面下一次加载就会自动更新。</p>
+        </div>
+        <div class="mcp-card" aria-label="MCP 配置示例">
+          <div class="mcp-card-top"><span></span><span></span><span></span></div>
+          <pre><code>{
+  "mcpServers": {
+    "silver-uses": {
+      "url": "https://your-domain.example/mcp",
+      "headers": {
+        "Authorization": "Bearer &lt;ADMIN_TOKEN&gt;"
+      }
+    }
+  }
+}</code></pre>
+          <button class="copy-button" type="button" data-copy-mcp>复制配置模板</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong data-profile-name>Silver</strong> / Uses</p>
+    <p>静态前端 · Go 单二进制 · MCP editable</p>
+    <a data-profile-link href="https://github.com/Tom6814" rel="me">GitHub</a>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

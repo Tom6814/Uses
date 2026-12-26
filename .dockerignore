@@ -1,0 +1,5 @@
+.git
+data/uses.json
+data/admin-token
+data/*.tmp
+*.log

@@ -1,0 +1,7 @@
+uses
+*.test
+/dist/
+/data/uses.json
+/data/admin-token
+/data/*.tmp
+.DS_Store
