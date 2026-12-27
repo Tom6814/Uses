@@ -428,6 +428,8 @@ func seedData() SiteData {
 		mk(KindAI, "Claude", "claude", "长文写作与代码审阅", "写长文、讨论架构、给代码第二意见", "常用于细腻表达、架构讨论、代码阅读和第二意见。", "https://claude.ai", []string{"写作", "代码审阅"}, "regular", false, 86),
 		mk(KindAI, "Gemini", "googlegemini", "多模态与 Google 生态", "理解图片视频、长上下文和 Google 生态内容", "用于图片/视频理解、长上下文材料和 Android / Google 生态联动。", "https://gemini.google.com", []string{"多模态", "长上下文"}, "regular", false, 82),
 		mk(KindAI, "DeepSeek", "deepseek", "开放模型与自动化实验", "做低成本推理和自建 AI 工作流实验", "用于低成本推理、机器人实验和自建 AI 工作流。", "https://www.deepseek.com", []string{"开放模型", "自动化"}, "regular", false, 78),
+		mk(KindAI, "Fish Audio", "fishaudio", "声音克隆与语音合成平台", "克隆声音、生成多语言配音和语音素材", "用短录音创建声音克隆，并通过 Web 或 API 生成语音。", "https://fish.audio", []string{"声音克隆", "TTS"}, "regular", false, 74),
+		mk(KindAI, "Fish AI", "fishaudio", "实时语音代理平台", "搭建、测试和部署实时 voice agent", "用于构建电话和网页上的实时语音代理，支持知识库、工具和监控。", "https://fish.ai", []string{"Voice Agent", "实时语音"}, "regular", false, 73),
 		mk(KindSubscription, "Devin", "/icons/devin.svg", "工程自动化服务", "把重复工程任务交给后台会话", "把重复性工程任务交给后台会话处理，按任务复杂度使用。", "https://devin.ai", []string{"AI", "工程"}, "active", true, 90),
 		mk(KindSubscription, "GitHub", "github", "代码托管与协作中枢", "托管仓库、PR、CI、Release 和项目协作", "仓库、PR、CI、Release 与项目管理的主要入口。", "https://github.com", []string{"代码", "CI"}, "active", false, 84),
 		mk(KindSubscription, "Cloudflare", "cloudflare", "边缘网络与个人基础设施", "管 DNS、边缘缓存和轻量服务", "DNS、Workers、缓存和轻量服务的常用入口。", "https://www.cloudflare.com", []string{"边缘", "Serverless"}, "active", false, 80),
