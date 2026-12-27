@@ -77,7 +77,7 @@ func mcpHandler(store *Store) http.HandlerFunc {
 					"name":    "silver-uses",
 					"version": version,
 				},
-				"instructions": "Manage Silver's public technology stack and products-in-use inventory. Prefer concise Chinese descriptions; use add_product for new items, update_product for corrections, and list_products before deleting anything.",
+				"instructions": "Manage Silver's public technology stack and products-in-use inventory. Prefer concise Chinese purpose text saying what Silver uses each item for; set icon to a Simple Icons slug or image URL when known. Use add_product for new items, update_product for corrections, and list_products before deleting anything.",
 			}
 		case "ping":
 			result = map[string]interface{}{}
@@ -126,8 +126,10 @@ func mcpTools() []map[string]interface{} {
 		props := map[string]interface{}{
 			"kind":        schemaString("Item collection", []string{"stack", "ai", "subscription", "hardware"}),
 			"name":        map[string]interface{}{"type": "string", "description": "Display name, for example Go, Devin, ChatGPT"},
-			"tagline":     map[string]interface{}{"type": "string", "description": "Short editorial one-liner"},
-			"description": map[string]interface{}{"type": "string", "description": "One or two sentences describing why and how it is used"},
+			"icon":        map[string]interface{}{"type": "string", "description": "Optional icon: a Simple Icons slug such as github/claude, a root-relative /icons/... path, an absolute image URL, or one short text/emoji fallback"},
+			"tagline":     map[string]interface{}{"type": "string", "description": "Short editorial one-liner saying what it is"},
+			"purpose":     map[string]interface{}{"type": "string", "description": "Concrete purpose: what Silver uses it for, concise Chinese preferred"},
+			"description": map[string]interface{}{"type": "string", "description": "One or two sentences of optional extra context"},
 			"url":         map[string]interface{}{"type": "string", "description": "Official absolute http(s) URL"},
 			"tags":        map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}, "description": "At most 12 short tags"},
 			"status":      map[string]interface{}{"type": "string", "description": "Usage state such as daily, regular, active, trial, paused"},
@@ -165,7 +167,7 @@ func mcpTools() []map[string]interface{} {
 		{
 			"name":        "add_product",
 			"description": "Add a technology, AI product, subscription, service, or device to Silver's uses inventory.",
-			"inputSchema": objectSchema([]string{"kind", "name", "description"}, addProps),
+			"inputSchema": objectSchema([]string{"kind", "name", "purpose"}, addProps),
 		},
 		{
 			"name":        "update_product",

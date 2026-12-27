@@ -185,10 +185,43 @@ a { color: inherit; }
 
 .product-link {
   display: flex;
-  gap: 18px;
-  align-items: flex-start;
+  gap: 16px;
+  align-items: center;
   color: inherit;
   text-decoration: none;
+}
+
+.product-icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.product-icon svg {
+  width: 47px;
+  height: 47px;
+  display: block;
+  filter: drop-shadow(0 2px 5px rgb(255 255 255 / 0.54));
+}
+
+.product-icon img {
+  width: 47px;
+  height: 47px;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 5px rgb(255 255 255 / 0.54));
+}
+
+.icon-fallback {
+  color: var(--cyan);
+  font-family: "Uses Handwriting", "Uses Sans", cursive;
+  font-size: 34px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-shadow: 0 1px 8px rgb(255 255 255 / 0.6);
+  transform: rotate(-4deg);
 }
 
 .product-copy {
@@ -196,12 +229,13 @@ a { color: inherit; }
   min-width: 0;
   display: grid;
   justify-items: start;
-  gap: 3px;
+  gap: 4px;
   text-shadow: 0 1px 8px rgb(255 255 255 / 0.42);
 }
 
 .product-arrow {
   flex: 0 0 auto;
+  align-self: flex-start;
   margin-top: 1px;
   color: rgb(6 53 65 / 0.48);
   font-size: 17px;
@@ -237,28 +271,40 @@ a { color: inherit; }
   color: var(--faint);
 }
 
-.product-tagline {
-  color: rgb(6 53 65 / 0.88);
-  font-size: 14px;
-  font-weight: 620;
+.product-purpose {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  min-width: 0;
   line-height: 1.42;
 }
 
-.product-description {
-  color: var(--muted);
+.purpose-label {
+  flex: 0 0 auto;
+  color: var(--cyan);
+  font-family: "Uses Handwriting", "Uses Sans", cursive;
+  font-size: 21px;
+  line-height: 1;
+  text-shadow: 0 1px 7px rgb(255 255 255 / 0.55);
+  transform: rotate(-2deg) translateY(1px);
+}
+
+.purpose-text {
+  min-width: 0;
+  color: rgb(6 53 65 / 0.88);
   font-size: 14px;
-  line-height: 1.55;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  font-weight: 620;
 }
 
 .product-meta {
   margin-top: 3px;
+  max-width: 100%;
+  overflow: hidden;
   color: var(--faint);
   font-size: 13px;
   line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 
@@ -346,8 +392,18 @@ a { color: inherit; }
   .profile h1 { font-size: 56px; }
   .products { gap: 30px; }
   .kind-heading { margin-left: 7px; font-size: 28px; }
-  .product-card { padding: 16px 17px; }
+  .product-card { padding: 15px 16px; }
   .product-link { gap: 12px; }
+  .product-icon {
+    width: 52px;
+    height: 52px;
+  }
+  .product-icon svg, .product-icon img {
+    width: 39px;
+    height: 39px;
+  }
+  .icon-fallback { font-size: 29px; }
+  .purpose-label { font-size: 20px; }
   .footer {
     flex-direction: column;
     gap: 8px;

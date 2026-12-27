@@ -42,7 +42,9 @@ type Item struct {
 	ID          string   `json:"id"`
 	Kind        string   `json:"kind"`
 	Name        string   `json:"name"`
+	Icon        string   `json:"icon,omitempty"`
 	Tagline     string   `json:"tagline,omitempty"`
+	Purpose     string   `json:"purpose,omitempty"`
 	Description string   `json:"description,omitempty"`
 	URL         string   `json:"url,omitempty"`
 	Tags        []string `json:"tags,omitempty"`
@@ -60,7 +62,9 @@ type Item struct {
 type ItemPatch struct {
 	Kind        *string   `json:"kind,omitempty"`
 	Name        *string   `json:"name,omitempty"`
+	Icon        *string   `json:"icon,omitempty"`
 	Tagline     *string   `json:"tagline,omitempty"`
+	Purpose     *string   `json:"purpose,omitempty"`
 	Description *string   `json:"description,omitempty"`
 	URL         *string   `json:"url,omitempty"`
 	Tags        *[]string `json:"tags,omitempty"`
@@ -168,8 +172,18 @@ func (s *Store) Update(selector string, patch ItemPatch) (Item, error) {
 	if patch.Name != nil {
 		cur.Name = strings.TrimSpace(*patch.Name)
 	}
+	if patch.Icon != nil {
+		icon, err := normalizeIcon(*patch.Icon)
+		if err != nil {
+			return Item{}, err
+		}
+		cur.Icon = icon
+	}
 	if patch.Tagline != nil {
 		cur.Tagline = strings.TrimSpace(*patch.Tagline)
+	}
+	if patch.Purpose != nil {
+		cur.Purpose = strings.TrimSpace(*patch.Purpose)
 	}
 	if patch.Description != nil {
 		cur.Description = strings.TrimSpace(*patch.Description)
@@ -247,7 +261,13 @@ func (s *Store) findIndexLocked(id, name string) int {
 func normalizeItem(item *Item) error {
 	item.Kind = strings.ToLower(strings.TrimSpace(item.Kind))
 	item.Name = strings.TrimSpace(item.Name)
+	var err error
+	item.Icon, err = normalizeIcon(item.Icon)
+	if err != nil {
+		return err
+	}
 	item.Tagline = strings.TrimSpace(item.Tagline)
+	item.Purpose = strings.TrimSpace(item.Purpose)
 	item.Description = strings.TrimSpace(item.Description)
 	item.URL = strings.TrimSpace(item.URL)
 	item.Status = strings.TrimSpace(item.Status)
@@ -261,6 +281,9 @@ func normalizeItem(item *Item) error {
 	if len(item.Name) > 120 {
 		return errors.New("name is too long")
 	}
+	if len(item.Purpose) > 180 {
+		return errors.New("purpose is too long")
+	}
 	if !validKinds[item.Kind] {
 		return fmt.Errorf("kind must be one of stack, ai, subscription, hardware")
 	}
@@ -270,6 +293,25 @@ func normalizeItem(item *Item) error {
 		}
 	}
 	return nil
+}
+
+func normalizeIcon(raw string) (string, error) {
+	icon := strings.TrimSpace(raw)
+	if icon == "" {
+		return "", nil
+	}
+	if len(icon) > 300 {
+		return "", errors.New("icon is too long")
+	}
+	if strings.ContainsAny(icon, "\r\n\t") {
+		return "", errors.New("icon must be one line")
+	}
+	if strings.HasPrefix(icon, "http://") || strings.HasPrefix(icon, "https://") {
+		if err := validateURL(icon); err != nil {
+			return "", errors.New("icon url must be an absolute http(s) URL")
+		}
+	}
+	return icon, nil
 }
 
 func validateURL(raw string) error {
@@ -370,26 +412,26 @@ func tokenOrFile(path string) (string, error) {
 
 func seedData() SiteData {
 	now := time.Now().UTC().Format(time.RFC3339)
-	mk := func(kind, name, tagline, desc, link string, tags []string, status string, highlight bool, order int) Item {
-		return Item{ID: newID(kind), Kind: kind, Name: name, Tagline: tagline, Description: desc, URL: link, Tags: tags, Status: status, Highlight: highlight, Order: order, CreatedAt: now, UpdatedAt: now}
+	mk := func(kind, name, icon, tagline, purpose, desc, link string, tags []string, status string, highlight bool, order int) Item {
+		return Item{ID: newID(kind), Kind: kind, Name: name, Icon: icon, Tagline: tagline, Purpose: purpose, Description: desc, URL: link, Tags: tags, Status: status, Highlight: highlight, Order: order, CreatedAt: now, UpdatedAt: now}
 	}
 	items := []Item{
-		mk(KindStack, "Go", "单二进制后端与 CLI 的首选", "低内存、启动快、部署边界清晰；适合把个人项目做成可以长期运行的小服务。", "https://go.dev", []string{"后端", "CLI", "并发"}, "daily", true, 100),
-		mk(KindStack, "Kotlin / Compose Multiplatform", "Android 与跨平台界面", "用于手表、手机和跨平台客户端，偏爱声明式 UI 与明确的性能边界。", "https://www.jetbrains.com/compose-multiplatform/", []string{"Android", "UI", "跨平台"}, "daily", true, 96),
-		mk(KindStack, "TypeScript", "Web 产品与工具链默认语言", "从交互原型到生产前端，配合类型系统约束复杂状态。", "https://www.typescriptlang.org", []string{"Web", "前端", "工具链"}, "daily", true, 94),
-		mk(KindStack, "Rust", "性能敏感模块", "用于图像处理、FFI、缓存与网络请求等需要确定性性能的核心路径。", "https://www.rust-lang.org", []string{"性能", "FFI", "系统"}, "regular", false, 88),
-		mk(KindStack, "Vue 3 / Vite", "轻量管理台与控制台", "适合快速构建结构清晰、反馈直接的管理界面。", "https://vuejs.org", []string{"前端", "Console"}, "regular", false, 80),
-		mk(KindStack, "SQLite", "个人软件的默认数据库", "嵌入式、可备份、低运维；配合 JSON 快照足够覆盖多数个人项目。", "https://sqlite.org", []string{"数据库", "嵌入式"}, "regular", false, 76),
-		mk(KindStack, "Docker", "可复现部署边界", "把运行时、数据目录和启动命令收敛到一个可迁移单元。", "https://www.docker.com", []string{"部署", "容器"}, "regular", false, 72),
-		mk(KindAI, "Devin", "AI 软件工程协作者", "用于拆任务、写代码、跑测试、处理 PR 与跨仓库工程协作。", "https://devin.ai", []string{"Coding Agent", "工程协作"}, "daily", true, 100),
-		mk(KindAI, "ChatGPT", "通用推理与表达伙伴", "适合快速发散、改写、解释概念和整理复杂想法。", "https://chatgpt.com", []string{"通用", "写作", "推理"}, "daily", false, 92),
-		mk(KindAI, "Claude", "长文写作与代码审阅", "常用于细腻表达、架构讨论、代码阅读和第二意见。", "https://claude.ai", []string{"写作", "代码审阅"}, "regular", false, 86),
-		mk(KindAI, "Gemini", "多模态与 Google 生态", "用于图片/视频理解、长上下文材料和 Android / Google 生态联动。", "https://gemini.google.com", []string{"多模态", "长上下文"}, "regular", false, 82),
-		mk(KindAI, "DeepSeek", "开放模型与自动化实验", "用于低成本推理、机器人实验和自建 AI 工作流。", "https://www.deepseek.com", []string{"开放模型", "自动化"}, "regular", false, 78),
-		mk(KindSubscription, "Devin", "工程自动化服务", "把重复性工程任务交给后台会话处理，按任务复杂度使用。", "https://devin.ai", []string{"AI", "工程"}, "active", true, 90),
-		mk(KindSubscription, "GitHub", "代码托管与协作中枢", "仓库、PR、CI、Release 与项目管理的主要入口。", "https://github.com", []string{"代码", "CI"}, "active", false, 84),
-		mk(KindSubscription, "Cloudflare", "边缘网络与个人基础设施", "DNS、Workers、缓存和轻量服务的常用入口。", "https://www.cloudflare.com", []string{"边缘", "Serverless"}, "active", false, 80),
-		mk(KindHardware, "Android Watch", "小屏交互实验场", "用来验证极短路径、即时信息密度和可穿戴设备上的 AI 交互。", "", []string{"Wear OS", "小屏"}, "daily", false, 70),
+		mk(KindStack, "Go", "go", "单二进制后端与 CLI 的首选", "写小型后端、CLI 和长期运行的个人服务", "低内存、启动快、部署边界清晰；适合把个人项目做成可以长期运行的小服务。", "https://go.dev", []string{"后端", "CLI", "并发"}, "daily", true, 100),
+		mk(KindStack, "Kotlin / Compose Multiplatform", "kotlin", "Android 与跨平台界面", "做 Android、手表和跨平台界面", "用于手表、手机和跨平台客户端，偏爱声明式 UI 与明确的性能边界。", "https://www.jetbrains.com/compose-multiplatform/", []string{"Android", "UI", "跨平台"}, "daily", true, 96),
+		mk(KindStack, "TypeScript", "typescript", "Web 产品与工具链默认语言", "写 Web 前端、交互原型和工具链", "从交互原型到生产前端，配合类型系统约束复杂状态。", "https://www.typescriptlang.org", []string{"Web", "前端", "工具链"}, "daily", true, 94),
+		mk(KindStack, "Rust", "rust", "性能敏感模块", "处理图像、FFI 和确定性性能路径", "用于图像处理、FFI、缓存与网络请求等需要确定性性能的核心路径。", "https://www.rust-lang.org", []string{"性能", "FFI", "系统"}, "regular", false, 88),
+		mk(KindStack, "Vue 3 / Vite", "vuedotjs", "轻量管理台与控制台", "快速做结构清晰的管理界面", "适合快速构建结构清晰、反馈直接的管理界面。", "https://vuejs.org", []string{"前端", "Console"}, "regular", false, 80),
+		mk(KindStack, "SQLite", "sqlite", "个人软件的默认数据库", "存个人项目数据和可备份快照", "嵌入式、可备份、低运维；配合 JSON 快照足够覆盖多数个人项目。", "https://sqlite.org", []string{"数据库", "嵌入式"}, "regular", false, 76),
+		mk(KindStack, "Docker", "docker", "可复现部署边界", "封装可复现、可迁移的部署单元", "把运行时、数据目录和启动命令收敛到一个可迁移单元。", "https://www.docker.com", []string{"部署", "容器"}, "regular", false, 72),
+		mk(KindAI, "Devin", "/icons/devin.svg", "AI 软件工程协作者", "拆工程任务、写代码、跑测试、处理 PR", "用于拆任务、写代码、跑测试、处理 PR 与跨仓库工程协作。", "https://devin.ai", []string{"Coding Agent", "工程协作"}, "daily", true, 100),
+		mk(KindAI, "ChatGPT", "/icons/chatgpt.svg", "通用推理与表达伙伴", "发散想法、改写表达、解释复杂概念", "适合快速发散、改写、解释概念和整理复杂想法。", "https://chatgpt.com", []string{"通用", "写作", "推理"}, "daily", false, 92),
+		mk(KindAI, "Claude", "claude", "长文写作与代码审阅", "写长文、讨论架构、给代码第二意见", "常用于细腻表达、架构讨论、代码阅读和第二意见。", "https://claude.ai", []string{"写作", "代码审阅"}, "regular", false, 86),
+		mk(KindAI, "Gemini", "googlegemini", "多模态与 Google 生态", "理解图片视频、长上下文和 Google 生态内容", "用于图片/视频理解、长上下文材料和 Android / Google 生态联动。", "https://gemini.google.com", []string{"多模态", "长上下文"}, "regular", false, 82),
+		mk(KindAI, "DeepSeek", "deepseek", "开放模型与自动化实验", "做低成本推理和自建 AI 工作流实验", "用于低成本推理、机器人实验和自建 AI 工作流。", "https://www.deepseek.com", []string{"开放模型", "自动化"}, "regular", false, 78),
+		mk(KindSubscription, "Devin", "/icons/devin.svg", "工程自动化服务", "把重复工程任务交给后台会话", "把重复性工程任务交给后台会话处理，按任务复杂度使用。", "https://devin.ai", []string{"AI", "工程"}, "active", true, 90),
+		mk(KindSubscription, "GitHub", "github", "代码托管与协作中枢", "托管仓库、PR、CI、Release 和项目协作", "仓库、PR、CI、Release 与项目管理的主要入口。", "https://github.com", []string{"代码", "CI"}, "active", false, 84),
+		mk(KindSubscription, "Cloudflare", "cloudflare", "边缘网络与个人基础设施", "管 DNS、边缘缓存和轻量服务", "DNS、Workers、缓存和轻量服务的常用入口。", "https://www.cloudflare.com", []string{"边缘", "Serverless"}, "active", false, 80),
+		mk(KindHardware, "Android Watch", "android", "小屏交互实验场", "验证小屏信息密度和可穿戴 AI 交互", "用来验证极短路径、即时信息密度和可穿戴设备上的 AI 交互。", "", []string{"Wear OS", "小屏"}, "daily", false, 70),
 	}
 	return SiteData{
 		Profile: Profile{

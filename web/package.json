@@ -10,11 +10,12 @@
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
-    "vite": "latest",
-    "typescript": "latest",
     "glisse": "1.0.2",
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "simple-icons": "16.41.0",
+    "typescript": "latest",
+    "vite": "latest"
   },
   "devDependencies": {
     "@types/react": "latest",

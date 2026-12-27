@@ -1,7 +1,21 @@
 import React, { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Glass, Sheet, TabBar } from "glisse";
-import "glisse/styles.css";
+import {
+  siAndroid,
+  siClaude,
+  siCloudflare,
+  siDeepseek,
+  siDocker,
+  siGithub,
+  siGo,
+  siGooglegemini,
+  siKotlin,
+  siRust,
+  siSqlite,
+  siTypescript,
+  siVuedotjs,
+} from "simple-icons";
 import "./styles.css";
 
 type Profile = {
@@ -16,7 +30,9 @@ type Item = {
   id: string;
   kind: "stack" | "ai" | "subscription" | "hardware";
   name: string;
+  icon?: string;
   tagline?: string;
+  purpose?: string;
   description?: string;
   url?: string;
   tags?: string[];
@@ -79,6 +95,52 @@ const filterItems = [
   { value: "hardware", label: "设备", icon: glyph("M9 7h6v10H9zm1-4h4m-4 18h4") },
 ];
 
+type SimpleIcon = { path: string; hex: string; title: string };
+
+const bundledIcons: Record<string, SimpleIcon> = {
+  android: siAndroid,
+  claude: siClaude,
+  cloudflare: siCloudflare,
+  deepseek: siDeepseek,
+  docker: siDocker,
+  github: siGithub,
+  go: siGo,
+  googlegemini: siGooglegemini,
+  kotlin: siKotlin,
+  rust: siRust,
+  sqlite: siSqlite,
+  typescript: siTypescript,
+  vuedotjs: siVuedotjs,
+};
+
+const defaultIcons: Record<string, string> = {
+  devin: "/icons/devin.svg",
+  chatgpt: "/icons/chatgpt.svg",
+  go: "go",
+  kotlincomposemultiplatform: "kotlin",
+  typescript: "typescript",
+  rust: "rust",
+  vue3vite: "vuedotjs",
+  sqlite: "sqlite",
+  docker: "docker",
+  claude: "claude",
+  gemini: "googlegemini",
+  deepseek: "deepseek",
+  github: "github",
+  cloudflare: "cloudflare",
+  androidwatch: "android",
+};
+
+function iconKey(value: string) {
+  return value.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function monogram(name: string) {
+  const ascii = name.match(/[A-Za-z]/g)?.slice(0, 2).join("");
+  if (ascii) return ascii[0].toUpperCase() + ascii.slice(1).toLowerCase();
+  return Array.from(name)[0] || "?";
+}
+
 const dropletStyle = {
   width: 38,
   height: 38,
@@ -99,21 +161,52 @@ function formatUpdated(value: string) {
   return new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "long", day: "numeric" }).format(date);
 }
 
+function ProductIcon({ item }: { item: Item }) {
+  const [failed, setFailed] = useState(false);
+  const explicit = item.icon?.trim() || "";
+  const chosen = explicit || defaultIcons[iconKey(item.name)] || "";
+  const bundled = bundledIcons[iconKey(chosen)];
+
+  if (bundled) {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill={`#${bundled.hex}`} d={bundled.path} />
+      </svg>
+    );
+  }
+
+  const lower = chosen.toLowerCase();
+  const isURL = /^https?:\/\//.test(chosen) || chosen.startsWith("/");
+  const isSlug = chosen === lower && /^[a-z0-9][a-z0-9.-]{1,80}$/.test(lower);
+  const src = isURL ? chosen : isSlug ? `https://cdn.simpleicons.org/${lower}` : "";
+  if (src && !failed) {
+    return <img src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />;
+  }
+
+  const fallback = explicit && !src ? explicit : monogram(item.name);
+  return <span className="icon-fallback">{Array.from(fallback).slice(0, 2).join("")}</span>;
+}
+
 function ProductCard({ item }: { item: Item }) {
+  const purpose = item.purpose || item.description || item.tagline;
+  const meta = [item.tagline || item.tags?.[0], item.price, item.renewal]
+    .filter((value, index, values): value is string => Boolean(value) && values.indexOf(value) === index)
+    .join(" · ");
   const content = (
     <>
+      <span className="product-icon" aria-hidden="true"><ProductIcon item={item} /></span>
       <span className="product-copy">
         <span className="product-topline">
           <strong>{item.name}</strong>
           {item.status && <em>{statusNames[item.status] || item.status}</em>}
         </span>
-        {item.tagline && <span className="product-tagline">{item.tagline}</span>}
-        {item.description && <span className="product-description">{item.description}</span>}
-        {(item.tags?.length || item.price || item.renewal) && (
-          <span className="product-meta">
-            {[item.price, item.renewal, ...(item.tags || []).slice(0, 3)].filter(Boolean).join(" · ")}
+        {purpose && (
+          <span className="product-purpose">
+            <span className="purpose-label">用途</span>
+            <span className="purpose-text">{purpose}</span>
           </span>
         )}
+        {meta && <span className="product-meta">{meta}</span>}
       </span>
       {item.url && <span className="product-arrow" aria-hidden="true">↗</span>}
     </>
@@ -180,7 +273,7 @@ function App() {
       <main className="page">
         <header className="profile">
           <div className="avatar-stage">
-            <img className="avatar" src="/avatar.jpg" alt="Silver 的头像" data-glisse-backdrop="" />
+            <img className="avatar" src="/avatar.webp" alt="Silver 的头像" data-glisse-backdrop="" />
             <Glass variant="clear" className="avatar-drop" style={dropletStyle} aria-hidden="true" />
           </div>
           <h1>{data?.profile.name || "Silver"}</h1>

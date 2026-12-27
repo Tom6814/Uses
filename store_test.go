@@ -14,11 +14,11 @@ func TestStoreAddUpdateDeletePersists(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	created, err := store.Add(Item{Kind: KindAI, Name: "TestAI", Description: "测试", Tags: []string{" agent ", "agent", ""}})
+	created, err := store.Add(Item{Kind: KindAI, Name: "TestAI", Icon: "github", Purpose: "测试用途", Description: "测试", Tags: []string{" agent ", "agent", ""}})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if created.ID == "" || len(created.Tags) != 1 {
+	if created.ID == "" || len(created.Tags) != 1 || created.Icon != "github" || created.Purpose != "测试用途" {
 		t.Fatalf("unexpected created item: %+v", created)
 	}
 
@@ -55,7 +55,7 @@ func TestMCPAuthenticatedToolCall(t *testing.T) {
 		t.Fatal(err)
 	}
 	handler := mcpHandler(store)
-	body := `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"add_product","arguments":{"kind":"subscription","name":"Example","description":"测试订阅"}}}`
+	body := `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"add_product","arguments":{"kind":"subscription","name":"Example","description":"测试订阅","icon":"github","purpose":"测试用途"}}}`
 	req := httptest.NewRequest(http.MethodPost, "/mcp", strings.NewReader(body))
 	rec := httptest.NewRecorder()
 	handler.ServeHTTP(rec, req)
@@ -74,7 +74,7 @@ func TestMCPAuthenticatedToolCall(t *testing.T) {
 	if resp.Error != nil {
 		t.Fatalf("rpc error: %+v", resp.Error)
 	}
-	if resp.Result.StructuredContent.Name != "Example" {
+	if resp.Result.StructuredContent.Name != "Example" || resp.Result.StructuredContent.Icon != "github" || resp.Result.StructuredContent.Purpose != "测试用途" {
 		t.Fatalf("unexpected response: %s", rec.Body.String())
 	}
 }

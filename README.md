@@ -77,7 +77,16 @@ cat data/admin-token
 
 之后可以直接对 AI 说：
 
-> 把 Arc 加进我的 AI 产品清单，描述它为什么适合整理资料和浏览实验项目，状态设为 trial。
+> 把 Arc 加进我的 AI 产品清单，用途写成“整理资料和浏览实验项目”，图标设为 Simple Icons 的 `arc` slug，状态设为 trial。
+
+条目里与卡片排版直接相关的字段：
+
+| 字段 | 说明 |
+| --- | --- |
+| `icon` | Simple Icons slug（如 `github`、`claude`）、站内 `/icons/...`、绝对图片 URL，或一两个字符的文字 fallback |
+| `tagline` | 一句话说明它是什么 |
+| `purpose` | 一句话说明“我用它来干什么” |
+| `description` | 可选的补充背景；卡片优先展示更简洁的 `purpose` |
 
 ## REST 管理接口
 
@@ -92,8 +101,10 @@ curl -X POST http://localhost:8080/api/admin/items \
   -d '{
     "kind": "ai",
     "name": "Example AI",
+    "icon": "github",
     "tagline": "一个例子",
-    "description": "用于演示 MCP/REST 写入。",
+    "purpose": "演示 MCP/REST 写入。",
+    "description": "可选的补充说明。",
     "url": "https://example.com",
     "tags": ["AI"],
     "status": "trial"
@@ -131,10 +142,18 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o uses .
 
 这个项目**直接实现了持久化写入**，因此依赖可写的持久磁盘。纯 Serverless 文件系统通常是临时或只读的，不适合作为默认部署目标；若要强上 Serverless，需要把 JSON 文件存储替换为外部 KV/数据库。当前版本优先保持简单、可靠、低运维：普通容器或小 VPS 即可。
 
+## 前端性能
+
+- 中文字体按常用字符子集化，艺术字体只保留实际使用字符
+- 背景与头像使用 WebP，并按显示尺寸压缩
+- 构建产物带内容哈希，静态资源使用长期缓存；HTML 保持 `no-cache`
+- 只加载当前使用品牌的 SVG 图标，外部图标加载失败时回退为艺术字母
+- Glisse 运行时样式只注入一次，不重复打包同一份 CSS
+
 ## 初始数据
 
 首次启动会生成一组基于公开仓库信号整理出来的初始条目。它们只是起点，不代表最终事实；建议通过 MCP 让 AI 帮你逐条确认、改写、删除或补充价格和续费信息。
 
 ## 字体与许可
 
-站内字体子集来自 Noto Sans SC / Long Cang 的 SIL Open Font License 许可文件，许可文本位于 `third_party_licenses/`。项目代码使用 MIT License。
+站内字体子集来自 Noto Sans SC / Long Cang 的 SIL Open Font License 许可文件，许可文本位于 `third_party_licenses/`。产品名称和图标仅用于标识对应服务，相关商标归各自所有者。项目代码使用 MIT License。
