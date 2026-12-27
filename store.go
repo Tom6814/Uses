@@ -431,6 +431,8 @@ func seedData() SiteData {
 		mk(KindAI, "Fish AI", "fishaudio", "实时语音代理平台", "搭建、测试和部署实时 voice agent", "用于构建电话和网页上的实时语音代理，支持知识库、工具和监控。", "https://fish.ai", []string{"Voice Agent", "实时语音"}, "regular", false, 73),
 		mk(KindAI, "MiniMax Code", "minimax", "AI 编码与工作代理", "快速验证小创意", "连接本地文件、终端和浏览器，把编码、资料整理和小型原型快速做成可验证结果。", "https://code.minimax.io/about", []string{"Coding Agent", "原型"}, "regular", false, 72),
 		mk(KindSubscription, "GitHub", "github", "代码托管与协作中枢", "托管仓库、PR、CI、Release 和项目协作", "仓库、PR、CI、Release 与项目管理的主要入口。", "https://github.com", []string{"代码", "CI"}, "active", false, 84),
+		mk(KindSubscription, "Mitce.io", "/icons/mitce.webp", "低成本优质节点提供商", "使用极致性价比的家宽和优质节点", "提供个人/家庭订阅、家宽与多地区节点，适合低成本日常网络访问。", "https://www.mitce.io", []string{"家宽", "节点"}, "active", false, 82),
+		mk(KindSubscription, "EdgeOne Pages", "/icons/edgeone.webp", "大陆最强 Serverless", "托管面向大陆用户的 Serverless 页面和函数", "腾讯云边缘/云函数、静态托管和全栈应用部署平台，适合大陆访问加速。", "https://edgeone.cloud.tencent.com/pages/", []string{"Serverless", "边缘函数"}, "active", false, 81),
 		mk(KindSubscription, "Cloudflare", "cloudflare", "边缘网络与个人基础设施", "管 DNS、边缘缓存和轻量服务", "DNS、Workers、缓存和轻量服务的常用入口。", "https://www.cloudflare.com", []string{"边缘", "Serverless"}, "active", false, 80),
 		mk(KindHardware, "Android Watch", "android", "小屏交互实验场", "验证小屏信息密度和可穿戴 AI 交互", "用来验证极短路径、即时信息密度和可穿戴设备上的 AI 交互。", "", []string{"Wear OS", "小屏"}, "daily", false, 70),
 	}
