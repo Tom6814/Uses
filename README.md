@@ -2,7 +2,7 @@
 
 一个可被 AI 维护的个人技术栈与产品清单网站。
 
-界面使用 Glisse 的真实 Liquid Glass React 组件，后端为 Go 单二进制。页面公开展示正在用的 AI 产品、订阅服务、技术栈与设备；经过 Bearer Token 认证的 AI 客户端可以通过 MCP 直接新增、更新、删除条目。
+界面使用 Glisse 的真实 Liquid Glass React 组件，后端为 Go 单二进制。页面公开展示正在用的 AI 产品、服务、技术栈与设备；经过 Bearer Token 认证的 AI 客户端可以通过 MCP 直接新增、更新、删除条目。
 
 ## 功能
 
@@ -70,7 +70,7 @@ cat data/admin-token
 | Tool | 用途 |
 | --- | --- |
 | `list_products` | 列出条目，可按 `stack` / `ai` / `subscription` / `hardware` 过滤 |
-| `add_product` | 新增技术、AI 产品、订阅或设备 |
+| `add_product` | 新增技术、AI 产品、服务或设备 |
 | `update_product` | 按 ID 或精确名称更新条目 |
 | `remove_product` | 按 ID 或精确名称删除条目 |
 | `set_profile` | 更新页面顶部个人资料 |
@@ -104,7 +104,7 @@ curl -X POST http://localhost:8080/api/admin/items \
 
 - `stack`：技术栈
 - `ai`：AI 产品
-- `subscription`：订阅与持续服务
+- `subscription`：服务（免费、订阅或持续使用都算）
 - `hardware`：设备与实验场
 
 ## Docker 部署
@@ -137,4 +137,4 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o uses .
 
 ## 字体与许可
 
-站内字体子集来自 Newsreader / JetBrains Mono / Noto Sans SC 的 SIL Open Font License 许可文件，许可文本位于 `third_party_licenses/`。项目代码使用 MIT License。
+站内字体子集来自 Noto Sans SC / Long Cang 的 SIL Open Font License 许可文件，许可文本位于 `third_party_licenses/`。项目代码使用 MIT License。

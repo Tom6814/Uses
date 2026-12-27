@@ -386,7 +386,7 @@ func seedData() SiteData {
 		mk(KindAI, "Claude", "长文写作与代码审阅", "常用于细腻表达、架构讨论、代码阅读和第二意见。", "https://claude.ai", []string{"写作", "代码审阅"}, "regular", false, 86),
 		mk(KindAI, "Gemini", "多模态与 Google 生态", "用于图片/视频理解、长上下文材料和 Android / Google 生态联动。", "https://gemini.google.com", []string{"多模态", "长上下文"}, "regular", false, 82),
 		mk(KindAI, "DeepSeek", "开放模型与自动化实验", "用于低成本推理、机器人实验和自建 AI 工作流。", "https://www.deepseek.com", []string{"开放模型", "自动化"}, "regular", false, 78),
-		mk(KindSubscription, "Devin", "工程自动化订阅", "把重复性工程任务交给后台会话处理，按任务复杂度使用。", "https://devin.ai", []string{"AI", "工程"}, "active", true, 90),
+		mk(KindSubscription, "Devin", "工程自动化服务", "把重复性工程任务交给后台会话处理，按任务复杂度使用。", "https://devin.ai", []string{"AI", "工程"}, "active", true, 90),
 		mk(KindSubscription, "GitHub", "代码托管与协作中枢", "仓库、PR、CI、Release 与项目管理的主要入口。", "https://github.com", []string{"代码", "CI"}, "active", false, 84),
 		mk(KindSubscription, "Cloudflare", "边缘网络与个人基础设施", "DNS、Workers、缓存和轻量服务的常用入口。", "https://www.cloudflare.com", []string{"边缘", "Serverless"}, "active", false, 80),
 		mk(KindHardware, "Android Watch", "小屏交互实验场", "用来验证极短路径、即时信息密度和可穿戴设备上的 AI 交互。", "", []string{"Wear OS", "小屏"}, "daily", false, 70),

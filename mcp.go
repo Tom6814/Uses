@@ -132,7 +132,7 @@ func mcpTools() []map[string]interface{} {
 			"tags":        map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}, "description": "At most 12 short tags"},
 			"status":      map[string]interface{}{"type": "string", "description": "Usage state such as daily, regular, active, trial, paused"},
 			"since":       map[string]interface{}{"type": "string", "description": "When usage started, free-form"},
-			"price":       map[string]interface{}{"type": "string", "description": "Optional visible price, for subscription items"},
+			"price":       map[string]interface{}{"type": "string", "description": "Optional visible price, for service items"},
 			"renewal":     map[string]interface{}{"type": "string", "description": "Optional renewal cadence or date"},
 			"highlight":   map[string]interface{}{"type": "boolean", "description": "Feature this item visually"},
 			"draft":       map[string]interface{}{"type": "boolean", "description": "Hide from the public page while keeping it in data"},
