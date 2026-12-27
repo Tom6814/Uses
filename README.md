@@ -69,8 +69,8 @@ cat data/admin-token
 
 | Tool | 用途 |
 | --- | --- |
-| `list_products` | 列出条目，可按 `stack` / `ai` / `subscription` / `hardware` 过滤 |
-| `add_product` | 新增技术、AI 产品、服务或设备 |
+| `list_products` | 列出条目，可按 `ai` / `service` / `subscription` / `hardware` 过滤 |
+| `add_product` | 新增 AI 产品、服务、订阅或设备 |
 | `update_product` | 按 ID 或精确名称更新条目 |
 | `remove_product` | 按 ID 或精确名称删除条目 |
 | `set_profile` | 更新页面顶部个人资料 |
@@ -87,6 +87,9 @@ cat data/admin-token
 | `tagline` | 一句话说明它是什么 |
 | `purpose` | 一句话说明“我用它来干什么” |
 | `description` | 可选的补充背景；卡片优先展示更简洁的 `purpose` |
+| `since` | 订阅周期开始日期；填 `YYYY-MM-DD` 后订阅墙可计算进度条 |
+| `price` | 可选价格或套餐名 |
+| `renewal` | 到期/续费日期；填 `YYYY-MM-DD` 后订阅墙显示日期、剩余天数和进度条 |
 
 ## REST 管理接口
 
@@ -113,10 +116,12 @@ curl -X POST http://localhost:8080/api/admin/items \
 
 条目类型：
 
-- `stack`：技术栈
 - `ai`：AI 产品
-- `subscription`：服务（免费、订阅或持续使用都算）
+- `service`：服务（免费、付费或持续使用都算）
+- `subscription`：订阅；填写 `since` / `renewal` 后订阅墙会显示日期、剩余天数和周期进度
 - `hardware`：设备与实验场
+
+技术栈独立页面已移除；底部“订阅”页会汇总 `subscription` 条目，以及任何填写了 `price` 或 `renewal` 的条目。
 
 ## Docker 部署
 

@@ -77,7 +77,7 @@ func mcpHandler(store *Store) http.HandlerFunc {
 					"name":    "silver-uses",
 					"version": version,
 				},
-				"instructions": "Manage Silver's public technology stack and products-in-use inventory. Prefer concise Chinese purpose text saying what Silver uses each item for; set icon to a Simple Icons slug or image URL when known. Use add_product for new items, update_product for corrections, and list_products before deleting anything.",
+				"instructions": "Manage Silver's public products-in-use, services, subscriptions, and devices inventory. Prefer concise Chinese purpose text saying what Silver uses each item for; set icon to a Simple Icons slug or image URL when known. Use add_product for new items, update_product for corrections, and list_products before deleting anything.",
 			}
 		case "ping":
 			result = map[string]interface{}{}
@@ -124,7 +124,7 @@ func writeRPC(w http.ResponseWriter, id interface{}, result interface{}, rpcErr 
 func mcpTools() []map[string]interface{} {
 	itemProps := func(required bool) map[string]interface{} {
 		props := map[string]interface{}{
-			"kind":        schemaString("Item collection", []string{"stack", "ai", "subscription", "hardware"}),
+			"kind":        schemaString("Item collection", []string{"ai", "service", "subscription", "hardware"}),
 			"name":        map[string]interface{}{"type": "string", "description": "Display name, for example Go, Devin, ChatGPT"},
 			"icon":        map[string]interface{}{"type": "string", "description": "Optional icon: a Simple Icons slug such as github/claude, a root-relative /icons/... path, an absolute image URL, or one short text/emoji fallback"},
 			"tagline":     map[string]interface{}{"type": "string", "description": "Short editorial one-liner saying what it is"},
@@ -133,9 +133,9 @@ func mcpTools() []map[string]interface{} {
 			"url":         map[string]interface{}{"type": "string", "description": "Official absolute http(s) URL"},
 			"tags":        map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "string"}, "description": "At most 12 short tags"},
 			"status":      map[string]interface{}{"type": "string", "description": "Usage state such as daily, regular, active, trial, paused"},
-			"since":       map[string]interface{}{"type": "string", "description": "When usage started, free-form"},
-			"price":       map[string]interface{}{"type": "string", "description": "Optional visible price, for service items"},
-			"renewal":     map[string]interface{}{"type": "string", "description": "Optional renewal cadence or date"},
+			"since":       map[string]interface{}{"type": "string", "description": "Optional usage or billing-period start date; use ISO YYYY-MM-DD for subscription progress"},
+			"price":       map[string]interface{}{"type": "string", "description": "Optional visible price or plan name, especially for subscriptions"},
+			"renewal":     map[string]interface{}{"type": "string", "description": "Optional renewal or expiry date; use ISO YYYY-MM-DD to power the subscription wall progress bar"},
 			"highlight":   map[string]interface{}{"type": "boolean", "description": "Feature this item visually"},
 			"draft":       map[string]interface{}{"type": "boolean", "description": "Hide from the public page while keeping it in data"},
 			"order":       map[string]interface{}{"type": "integer", "description": "Higher values sort earlier within a section"},
@@ -158,15 +158,15 @@ func mcpTools() []map[string]interface{} {
 	return []map[string]interface{}{
 		{
 			"name":        "list_products",
-			"description": "List the public or draft technology stack and products currently stored on this site.",
+			"description": "List the public or draft products, services, subscriptions, and devices currently stored on this site.",
 			"inputSchema": objectSchema(nil, map[string]interface{}{
-				"kind":          schemaString("Optional collection filter", []string{"stack", "ai", "subscription", "hardware"}),
+				"kind":          schemaString("Optional collection filter", []string{"ai", "service", "subscription", "hardware"}),
 				"include_draft": map[string]interface{}{"type": "boolean", "description": "Include hidden draft items"},
 			}),
 		},
 		{
 			"name":        "add_product",
-			"description": "Add a technology, AI product, subscription, service, or device to Silver's uses inventory.",
+			"description": "Add an AI product, subscription, service, or device to Silver's uses inventory.",
 			"inputSchema": objectSchema([]string{"kind", "name", "purpose"}, addProps),
 		},
 		{

@@ -17,15 +17,15 @@ import (
 )
 
 const (
-	KindStack        = "stack"
 	KindAI           = "ai"
+	KindService      = "service"
 	KindSubscription = "subscription"
 	KindHardware     = "hardware"
 )
 
 var validKinds = map[string]bool{
-	KindStack:        true,
 	KindAI:           true,
+	KindService:      true,
 	KindSubscription: true,
 	KindHardware:     true,
 }
@@ -165,7 +165,7 @@ func (s *Store) Update(selector string, patch ItemPatch) (Item, error) {
 	if patch.Kind != nil {
 		kind := strings.ToLower(strings.TrimSpace(*patch.Kind))
 		if !validKinds[kind] {
-			return Item{}, fmt.Errorf("kind must be one of stack, ai, subscription, hardware")
+			return Item{}, fmt.Errorf("kind must be one of ai, service, subscription, hardware")
 		}
 		cur.Kind = kind
 	}
@@ -285,7 +285,7 @@ func normalizeItem(item *Item) error {
 		return errors.New("purpose is too long")
 	}
 	if !validKinds[item.Kind] {
-		return fmt.Errorf("kind must be one of stack, ai, subscription, hardware")
+		return fmt.Errorf("kind must be one of ai, service, subscription, hardware")
 	}
 	if item.URL != "" {
 		if err := validateURL(item.URL); err != nil {
@@ -416,13 +416,6 @@ func seedData() SiteData {
 		return Item{ID: newID(kind), Kind: kind, Name: name, Icon: icon, Tagline: tagline, Purpose: purpose, Description: desc, URL: link, Tags: tags, Status: status, Highlight: highlight, Order: order, CreatedAt: now, UpdatedAt: now}
 	}
 	items := []Item{
-		mk(KindStack, "Go", "go", "单二进制后端与 CLI 的首选", "写小型后端、CLI 和长期运行的个人服务", "低内存、启动快、部署边界清晰；适合把个人项目做成可以长期运行的小服务。", "https://go.dev", []string{"后端", "CLI", "并发"}, "daily", true, 100),
-		mk(KindStack, "Kotlin / Compose Multiplatform", "kotlin", "Android 与跨平台界面", "做 Android、手表和跨平台界面", "用于手表、手机和跨平台客户端，偏爱声明式 UI 与明确的性能边界。", "https://www.jetbrains.com/compose-multiplatform/", []string{"Android", "UI", "跨平台"}, "daily", true, 96),
-		mk(KindStack, "TypeScript", "typescript", "Web 产品与工具链默认语言", "写 Web 前端、交互原型和工具链", "从交互原型到生产前端，配合类型系统约束复杂状态。", "https://www.typescriptlang.org", []string{"Web", "前端", "工具链"}, "daily", true, 94),
-		mk(KindStack, "Rust", "rust", "性能敏感模块", "处理图像、FFI 和确定性性能路径", "用于图像处理、FFI、缓存与网络请求等需要确定性性能的核心路径。", "https://www.rust-lang.org", []string{"性能", "FFI", "系统"}, "regular", false, 88),
-		mk(KindStack, "Vue 3 / Vite", "vuedotjs", "轻量管理台与控制台", "快速做结构清晰的管理界面", "适合快速构建结构清晰、反馈直接的管理界面。", "https://vuejs.org", []string{"前端", "Console"}, "regular", false, 80),
-		mk(KindStack, "SQLite", "sqlite", "个人软件的默认数据库", "存个人项目数据和可备份快照", "嵌入式、可备份、低运维；配合 JSON 快照足够覆盖多数个人项目。", "https://sqlite.org", []string{"数据库", "嵌入式"}, "regular", false, 76),
-		mk(KindStack, "Docker", "docker", "可复现部署边界", "封装可复现、可迁移的部署单元", "把运行时、数据目录和启动命令收敛到一个可迁移单元。", "https://www.docker.com", []string{"部署", "容器"}, "regular", false, 72),
 		mk(KindAI, "Devin", "/icons/devin.svg", "AI 软件工程协作者", "拆工程任务、写代码、跑测试、处理 PR", "用于拆任务、写代码、跑测试、处理 PR 与跨仓库工程协作。", "https://devin.ai", []string{"Coding Agent", "工程协作"}, "daily", true, 100),
 		mk(KindAI, "ChatGPT", "/icons/chatgpt.svg", "通用推理与表达伙伴", "讨论想法、思考自身、深入探究、生成图片", "适合快速发散、改写、解释概念和整理复杂想法。", "https://chatgpt.com", []string{"通用", "写作", "推理"}, "daily", false, 92),
 		mk(KindAI, "Gemini", "googlegemini", "多模态与 Google 生态", "发展思维、大胆探索", "用于图片/视频理解、长上下文材料和 Android / Google 生态联动。", "https://gemini.google.com", []string{"多模态", "长上下文"}, "regular", false, 82),
@@ -433,10 +426,10 @@ func seedData() SiteData {
 		mk(KindAI, "Alma", "/icons/alma.webp", "优秀的 agent harness 与 herdr 客户端", "集中管理 coding agent，并随时回应它们的请求", "支持多模型、MCP、内置浏览器和本地记忆，也能作为 herdr 的跨平台 GUI。", "https://alma.now", []string{"Agent", "herdr"}, "regular", false, 71),
 		mk(KindAI, "OpenUncensored", "/icons/openuncensored.svg", "对大陆最友好的uncensored router", "用于网络安全与色色", "一个 OpenAI 兼容 API，聚合 abliterated / uncensored 模型并按质量、速度、成本路由。", "https://openuncensored.com", []string{"Uncensored", "Model Router"}, "regular", false, 70),
 		mk(KindAI, "Grok", "/icons/grok.webp", "xAI 的 AI 助手", "涩涩用", "xAI 的通用对话与多模态助手。", "https://grok.com", []string{"xAI", "多模态"}, "regular", false, 69),
-		mk(KindSubscription, "GitHub", "github", "代码托管与协作中枢", "托管仓库、PR、CI、Release 和项目协作", "仓库、PR、CI、Release 与项目管理的主要入口。", "https://github.com", []string{"代码", "CI"}, "active", false, 84),
+		mk(KindService, "GitHub", "github", "代码托管与协作中枢", "托管仓库、PR、CI、Release 和项目协作", "仓库、PR、CI、Release 与项目管理的主要入口。", "https://github.com", []string{"代码", "CI"}, "active", false, 84),
 		mk(KindSubscription, "Mitce.io", "/icons/mitce.webp", "低成本优质节点提供商", "使用极致性价比的家宽和优质节点", "提供个人/家庭订阅、家宽与多地区节点，适合低成本日常网络访问。", "https://www.mitce.io", []string{"家宽", "节点"}, "active", false, 82),
-		mk(KindSubscription, "EdgeOne Pages", "/icons/edgeone.webp", "大陆最强 Serverless", "托管面向大陆用户的 Serverless 页面和函数", "腾讯云边缘/云函数、静态托管和全栈应用部署平台，适合大陆访问加速。", "https://edgeone.cloud.tencent.com/pages/", []string{"Serverless", "边缘函数"}, "active", false, 81),
-		mk(KindSubscription, "Cloudflare", "cloudflare", "边缘网络与个人基础设施", "管 DNS、边缘缓存和轻量服务", "DNS、Workers、缓存和轻量服务的常用入口。", "https://www.cloudflare.com", []string{"边缘", "Serverless"}, "active", false, 80),
+		mk(KindService, "EdgeOne Pages", "/icons/edgeone.webp", "大陆最强 Serverless", "托管面向大陆用户的 Serverless 页面和函数", "腾讯云边缘/云函数、静态托管和全栈应用部署平台，适合大陆访问加速。", "https://edgeone.cloud.tencent.com/pages/", []string{"Serverless", "边缘函数"}, "active", false, 81),
+		mk(KindService, "Cloudflare", "cloudflare", "边缘网络与个人基础设施", "管 DNS、边缘缓存和轻量服务", "DNS、Workers、缓存和轻量服务的常用入口。", "https://www.cloudflare.com", []string{"边缘", "Serverless"}, "active", false, 80),
 		mk(KindHardware, "Android Watch", "android", "小屏交互实验场", "验证小屏信息密度和可穿戴 AI 交互", "用来验证极短路径、即时信息密度和可穿戴设备上的 AI 交互。", "", []string{"Wear OS", "小屏"}, "daily", false, 70),
 	}
 	return SiteData{
