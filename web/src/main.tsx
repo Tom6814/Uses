@@ -50,6 +50,21 @@ const statusNames: Record<string, string> = {
   paused: "暂停",
 };
 
+const clearCardStyle = {
+  borderRadius: 38,
+  "--lg-glass-clear": "rgb(255 255 255 / 0.035)",
+  "--lg-glass-clear-active": "rgb(255 255 255 / 0.11)",
+  "--lg-glass-depth": 0.5,
+  "--lg-glass-bend": 1.72,
+  "--lg-glass-dispersion": 1.34,
+  "--lg-glass-zoom": 1.055,
+  "--lg-gain": 1.01,
+  "--lg-saturate": 1.1,
+  "--lg-rim-shine": 0.56,
+  "--lg-edge": "rgb(4 70 85 / 0.11)",
+  "--lg-drop": "rgb(5 68 84 / 0.13)",
+} as CSSProperties;
+
 const glyph = (d: string) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d={d} />
@@ -77,10 +92,6 @@ const dropletStyle = {
   "--lg-corner-shape": "round",
 } as CSSProperties;
 
-function monogram(name: string) {
-  const ascii = name.match(/[A-Za-z]/g)?.slice(0, 2).join("");
-  return (ascii || Array.from(name)[0] || "?").toUpperCase();
-}
 
 function formatUpdated(value: string) {
   const date = new Date(value);
@@ -88,68 +99,36 @@ function formatUpdated(value: string) {
   return new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "long", day: "numeric" }).format(date);
 }
 
-function ProductCard({ item, index }: { item: Item; index: number }) {
-  const size = [58, 68, 54, 63][index % 4];
-  const open = () => {
-    if (item.url) window.open(item.url, "_blank", "noopener,noreferrer");
-  };
-  const copy = (
+function ProductCard({ item }: { item: Item }) {
+  const content = (
     <>
-      <span className="product-topline">
-        <strong>{item.name}</strong>
-        {item.status && <em>{statusNames[item.status] || item.status}</em>}
-      </span>
-      {item.tagline && <span className="product-tagline">{item.tagline}</span>}
-      {item.description && <span className="product-description">{item.description}</span>}
-      {(item.tags?.length || item.price || item.renewal) && (
-        <span className="product-meta">
-          {[item.price, item.renewal, ...(item.tags || []).slice(0, 3)].filter(Boolean).join(" · ")}
+      <span className="product-copy">
+        <span className="product-topline">
+          <strong>{item.name}</strong>
+          {item.status && <em>{statusNames[item.status] || item.status}</em>}
         </span>
-      )}
+        {item.tagline && <span className="product-tagline">{item.tagline}</span>}
+        {item.description && <span className="product-description">{item.description}</span>}
+        {(item.tags?.length || item.price || item.renewal) && (
+          <span className="product-meta">
+            {[item.price, item.renewal, ...(item.tags || []).slice(0, 3)].filter(Boolean).join(" · ")}
+          </span>
+        )}
+      </span>
+      {item.url && <span className="product-arrow" aria-hidden="true">↗</span>}
     </>
   );
 
   return (
-    <div className="product-row">
-      <Glass
-        interactive={Boolean(item.url)}
-        variant="clear"
-        className="product-drop"
-        role={item.url ? "link" : undefined}
-        tabIndex={item.url ? 0 : undefined}
-        aria-label={item.url ? `打开 ${item.name}` : undefined}
-        aria-hidden={item.url ? undefined : true}
-        style={{
-          width: size,
-          height: size,
-          borderRadius: "50%",
-          "--lg-corner-shape": "round",
-          "--lg-glass-depth": 0.58,
-          "--lg-glass-bend": 1.82,
-          "--lg-glass-dispersion": 1.48,
-          "--lg-glass-zoom": 1.22,
-          "--lg-glass-clear": "transparent",
-          "--lg-glass-clear-active": "rgb(255 255 255 / 0.08)",
-          "--lg-rim-shine": 0.68,
-          "--lg-edge": "rgb(4 70 85 / 0.05)",
-        } as CSSProperties}
-        onClick={open}
-        onKeyDown={(event) => {
-          if (!item.url || (event.key !== "Enter" && event.key !== " ")) return;
-          event.preventDefault();
-          open();
-        }}
-      >
-        <span className="drop-letter" aria-hidden="true">{monogram(item.name)}</span>
-      </Glass>
+    <Glass interactive variant="clear" className="product-card" style={clearCardStyle}>
       {item.url ? (
-        <a className="product-copy product-link" href={item.url} target="_blank" rel="noopener noreferrer">
-          {copy}
+        <a className="product-link" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`打开 ${item.name}`}>
+          {content}
         </a>
       ) : (
-        <div className="product-copy">{copy}</div>
+        <div className="product-link">{content}</div>
       )}
-    </div>
+    </Glass>
   );
 }
 
@@ -216,7 +195,7 @@ function App() {
             <section className="kind-group" key={group.kind} aria-labelledby={`kind-${group.kind}`}>
               <h2 className="kind-heading" id={`kind-${group.kind}`}>{kindNames[group.kind]}</h2>
               <div className="kind-items">
-                {group.items.map((item, index) => <ProductCard item={item} index={index} key={item.id} />)}
+                {group.items.map((item) => <ProductCard item={item} key={item.id} />)}
               </div>
             </section>
           ))}
