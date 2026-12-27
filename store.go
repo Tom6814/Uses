@@ -438,6 +438,7 @@ func seedData() SiteData {
 		withBilling(mk(KindSubscription, "M Plan Go", "minimax", "MiniMax 个人订阅", "给 MiniMax Code 和 Agent 工具补充模型用量", "MiniMax 个人订阅 Go 档，覆盖文本、图像、语音和 API 使用。", "https://www.minimax.io/m-plan", []string{"MiniMax", "订阅"}, "active", false, 81), "2026-12-17", "", "2027-01-17"),
 		mk(KindSubscription, "Devin Pro", "/icons/devin.svg", "Devin 个人付费订阅", "使用更高的 Devin 模型额度与云代理能力", "Devin Pro 个人订阅，包含更高配额、前沿模型和云代理。", "https://devin.ai/pricing", []string{"Devin", "订阅"}, "active", false, 80),
 		mk(KindSubscription, "Infrawire VPS Bronze", "/icons/infrawire.webp", "4C8G DMCA Ignored VPS", "使用 4C8G Bronze 套餐部署海外服务", "荷兰 DMCA Ignored VPS Bronze：4 vCPU、8GB RAM、80GB NVMe、5Gbps。", "https://infrawire.net/vps/dmca-ignored", []string{"VPS", "4C8G"}, "active", false, 79),
+		mk(KindSubscription, "冲上云霄", "/icons/vpnpn.webp", "万人骑但是够快", "救急与日常看视频用", "面向中国大陆优化的网络加速服务，支持流媒体与 AI 服务解锁。", "https://www.vpnpn.com", []string{"节点", "流媒体"}, "active", false, 78),
 		mk(KindService, "EdgeOne Pages", "/icons/edgeone.webp", "大陆最强 Serverless", "托管面向大陆用户的 Serverless 页面和函数", "腾讯云边缘/云函数、静态托管和全栈应用部署平台，适合大陆访问加速。", "https://edgeone.cloud.tencent.com/pages/", []string{"Serverless", "边缘函数"}, "active", false, 81),
 		mk(KindService, "Cloudflare", "cloudflare", "边缘网络与个人基础设施", "管 DNS、边缘缓存和轻量服务", "DNS、Workers、缓存和轻量服务的常用入口。", "https://www.cloudflare.com", []string{"边缘", "Serverless"}, "active", false, 80),
 		mk(KindHardware, "Android Watch", "android", "小屏交互实验场", "验证小屏信息密度和可穿戴 AI 交互", "用来验证极短路径、即时信息密度和可穿戴设备上的 AI 交互。", "", []string{"Wear OS", "小屏"}, "daily", false, 70),
