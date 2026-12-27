@@ -431,6 +431,8 @@ func seedData() SiteData {
 		mk(KindAI, "Fish AI", "fishaudio", "实时语音代理平台", "搭建、测试和部署实时 voice agent", "用于构建电话和网页上的实时语音代理，支持知识库、工具和监控。", "https://fish.ai", []string{"Voice Agent", "实时语音"}, "regular", false, 73),
 		mk(KindAI, "MiniMax Code", "minimax", "AI 编码与工作代理", "快速验证小创意", "连接本地文件、终端和浏览器，把编码、资料整理和小型原型快速做成可验证结果。", "https://code.minimax.io/about", []string{"Coding Agent", "原型"}, "regular", false, 72),
 		mk(KindAI, "Alma", "/icons/alma.webp", "优秀的 agent harness 与 herdr 客户端", "集中管理 coding agent，并随时回应它们的请求", "支持多模型、MCP、内置浏览器和本地记忆，也能作为 herdr 的跨平台 GUI。", "https://alma.now", []string{"Agent", "herdr"}, "regular", false, 71),
+		mk(KindAI, "OpenUncensored", "/icons/openuncensored.svg", "对大陆最友好的uncensored router", "用于网络安全与色色", "一个 OpenAI 兼容 API，聚合 abliterated / uncensored 模型并按质量、速度、成本路由。", "https://openuncensored.com", []string{"Uncensored", "Model Router"}, "regular", false, 70),
+		mk(KindAI, "Grok", "/icons/grok.webp", "xAI 的 AI 助手", "涩涩用", "xAI 的通用对话与多模态助手。", "https://grok.com", []string{"xAI", "多模态"}, "regular", false, 69),
 		mk(KindSubscription, "GitHub", "github", "代码托管与协作中枢", "托管仓库、PR、CI、Release 和项目协作", "仓库、PR、CI、Release 与项目管理的主要入口。", "https://github.com", []string{"代码", "CI"}, "active", false, 84),
 		mk(KindSubscription, "Mitce.io", "/icons/mitce.webp", "低成本优质节点提供商", "使用极致性价比的家宽和优质节点", "提供个人/家庭订阅、家宽与多地区节点，适合低成本日常网络访问。", "https://www.mitce.io", []string{"家宽", "节点"}, "active", false, 82),
 		mk(KindSubscription, "EdgeOne Pages", "/icons/edgeone.webp", "大陆最强 Serverless", "托管面向大陆用户的 Serverless 页面和函数", "腾讯云边缘/云函数、静态托管和全栈应用部署平台，适合大陆访问加速。", "https://edgeone.cloud.tencent.com/pages/", []string{"Serverless", "边缘函数"}, "active", false, 81),
