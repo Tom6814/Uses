@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
-import { Glass, SegmentedControl } from "glisse";
+import { Button, Glass, Sheet, TabBar } from "glisse";
 import "glisse/styles.css";
 import "./styles.css";
 
@@ -50,21 +50,19 @@ const statusNames: Record<string, string> = {
   paused: "暂停",
 };
 
-const clearCardStyle = {
-  borderRadius: 30,
-  "--lg-glass-clear": "rgb(255 255 255 / 0.17)",
-  "--lg-glass-clear-active": "rgb(255 255 255 / 0.26)",
-  "--lg-blur": "2px",
-  "--lg-gain": 0.98,
-  "--lg-saturate": 1.08,
-  "--lg-glass-depth": 0.42,
-  "--lg-glass-bend": 1.52,
-  "--lg-glass-dispersion": 1.24,
-  "--lg-glass-zoom": 1.06,
-  "--lg-rim-shine": 0.55,
-  "--lg-edge": "rgb(4 70 85 / 0.15)",
-  "--lg-drop": "rgb(5 68 84 / 0.15)",
-} as CSSProperties;
+const glyph = (d: string) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
+const filterItems = [
+  { value: "all", label: "全部", icon: glyph("M12 4a8 8 0 1 0 8 8 8 8 0 0 0-8-8zm-3 8a3 3 0 1 0 3-3") },
+  { value: "ai", label: "AI", icon: glyph("m12 4 1.7 4.6L18 10l-4.3 1.4L12 16l-1.7-4.6L6 10l4.3-1.4zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z") },
+  { value: "subscription", label: "服务", icon: glyph("M7 18a4 4 0 1 1 .7-7.9 5.5 5.5 0 0 1 10.7 1.7A3.4 3.4 0 0 1 17.5 18z") },
+  { value: "stack", label: "技术", icon: glyph("m8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14") },
+  { value: "hardware", label: "设备", icon: glyph("M9 7h6v10H9zm1-4h4m-4 18h4") },
+];
 
 const dropletStyle = {
   width: 38,
@@ -79,6 +77,11 @@ const dropletStyle = {
   "--lg-corner-shape": "round",
 } as CSSProperties;
 
+function monogram(name: string) {
+  const ascii = name.match(/[A-Za-z]/g)?.slice(0, 2).join("");
+  return (ascii || Array.from(name)[0] || "?").toUpperCase();
+}
+
 function formatUpdated(value: string) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "最近更新";
@@ -86,40 +89,67 @@ function formatUpdated(value: string) {
 }
 
 function ProductCard({ item, index }: { item: Item; index: number }) {
-  const content = (
+  const size = [58, 68, 54, 63][index % 4];
+  const open = () => {
+    if (item.url) window.open(item.url, "_blank", "noopener,noreferrer");
+  };
+  const copy = (
     <>
-      <span className="product-copy">
-        <span className="product-topline">
-          <strong>{item.name}</strong>
-          {item.status && <em>{statusNames[item.status] || item.status}</em>}
-        </span>
-        {item.tagline && <span className="product-tagline">{item.tagline}</span>}
-        {item.description && <span className="product-description">{item.description}</span>}
-        {(item.tags?.length || item.price || item.renewal) && (
-          <span className="product-meta">
-            {[item.price, item.renewal, ...(item.tags || []).slice(0, 3)].filter(Boolean).join(" · ")}
-          </span>
-        )}
+      <span className="product-topline">
+        <strong>{item.name}</strong>
+        {item.status && <em>{statusNames[item.status] || item.status}</em>}
       </span>
-      {item.url && <span className="product-arrow" aria-hidden="true">↗</span>}
+      {item.tagline && <span className="product-tagline">{item.tagline}</span>}
+      {item.description && <span className="product-description">{item.description}</span>}
+      {(item.tags?.length || item.price || item.renewal) && (
+        <span className="product-meta">
+          {[item.price, item.renewal, ...(item.tags || []).slice(0, 3)].filter(Boolean).join(" · ")}
+        </span>
+      )}
     </>
   );
 
   return (
-    <Glass
-      interactive
-      variant="clear"
-      className="product-card"
-      style={{ ...clearCardStyle, "--drift": `${(index % 3) - 1}` } as CSSProperties}
-    >
+    <div className="product-row">
+      <Glass
+        interactive={Boolean(item.url)}
+        variant="clear"
+        className="product-drop"
+        role={item.url ? "link" : undefined}
+        tabIndex={item.url ? 0 : undefined}
+        aria-label={item.url ? `打开 ${item.name}` : undefined}
+        aria-hidden={item.url ? undefined : true}
+        style={{
+          width: size,
+          height: size,
+          borderRadius: "50%",
+          "--lg-corner-shape": "round",
+          "--lg-glass-depth": 0.58,
+          "--lg-glass-bend": 1.82,
+          "--lg-glass-dispersion": 1.48,
+          "--lg-glass-zoom": 1.22,
+          "--lg-glass-clear": "transparent",
+          "--lg-glass-clear-active": "rgb(255 255 255 / 0.08)",
+          "--lg-rim-shine": 0.68,
+          "--lg-edge": "rgb(4 70 85 / 0.05)",
+        } as CSSProperties}
+        onClick={open}
+        onKeyDown={(event) => {
+          if (!item.url || (event.key !== "Enter" && event.key !== " ")) return;
+          event.preventDefault();
+          open();
+        }}
+      >
+        <span className="drop-letter" aria-hidden="true">{monogram(item.name)}</span>
+      </Glass>
       {item.url ? (
-        <a className="product-link" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`打开 ${item.name}`}>
-          {content}
+        <a className="product-copy product-link" href={item.url} target="_blank" rel="noopener noreferrer">
+          {copy}
         </a>
       ) : (
-        <div className="product-link">{content}</div>
+        <div className="product-copy">{copy}</div>
       )}
-    </Glass>
+    </div>
   );
 }
 
@@ -143,6 +173,7 @@ function App() {
   const [data, setData] = useState<SiteData | null>(null);
   const [error, setError] = useState(false);
   const [filter, setFilter] = useState("all");
+  const [mcpOpen, setMcpOpen] = useState(false);
 
   useEffect(() => {
     fetch("/api/data", { headers: { accept: "application/json" } })
@@ -176,19 +207,6 @@ function App() {
           <h1>{data?.profile.name || "Silver"}</h1>
           <p>{data?.profile.title || "正在使用的产品"}</p>
           <InkLine />
-          <SegmentedControl
-            aria-label="筛选产品类型"
-            size="sm"
-            value={filter}
-            onValueChange={setFilter}
-            items={[
-              { value: "all", label: "全部" },
-              { value: "ai", label: "AI" },
-              { value: "subscription", label: "服务" },
-              { value: "stack", label: "技术" },
-              { value: "hardware", label: "设备" },
-            ]}
-          />
         </header>
 
         <section className="products" aria-live="polite">
@@ -206,9 +224,22 @@ function App() {
 
         <footer className="footer">
           <span>{data ? formatUpdated(data.updatedAt) : "Uses"}</span>
-          <span>Private MCP · Go</span>
+          <Button size="sm" tint="#007e92" onClick={() => setMcpOpen(true)}>MCP 接入</Button>
         </footer>
+
+        <div className="tab-dock">
+          <TabBar aria-label="筛选产品类型" items={filterItems} value={filter} onValueChange={setFilter} />
+        </div>
       </main>
+
+      <Sheet aria-label="MCP 接入" title="MCP 接入" open={mcpOpen} onOpenChange={setMcpOpen} closeButton>
+        <div className="mcp-sheet">
+          <p>这个页面由 Go 后端提供私有 MCP 写入接口。公开展示不需要认证；只有持有 Bearer Token 的你和你的 AI 可以修改清单。</p>
+          <div className="endpoint">POST /mcp</div>
+          <p>可用工具：list_products、add_product、update_product、remove_product、set_profile。</p>
+          <Button variant="filled" tint="#007e92" onClick={() => setMcpOpen(false)}>知道了</Button>
+        </div>
+      </Sheet>
     </>
   );
 }
