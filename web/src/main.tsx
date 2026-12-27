@@ -3,7 +3,6 @@ import { createRoot } from "react-dom/client";
 import { Button, Glass, Sheet, TabBar } from "glisse";
 import {
   siAndroid,
-  siClaude,
   siCloudflare,
   siDeepseek,
   siDocker,
@@ -100,7 +99,6 @@ type SimpleIcon = { path: string; hex: string; title: string };
 
 const bundledIcons: Record<string, SimpleIcon> = {
   android: siAndroid,
-  claude: siClaude,
   cloudflare: siCloudflare,
   deepseek: siDeepseek,
   docker: siDocker,
