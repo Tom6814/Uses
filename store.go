@@ -429,6 +429,7 @@ func seedData() SiteData {
 		mk(KindAI, "DeepSeek", "deepseek", "开放模型与自动化实验", "做低成本推理和自建 AI 工作流实验", "用于低成本推理、机器人实验和自建 AI 工作流。", "https://www.deepseek.com", []string{"开放模型", "自动化"}, "regular", false, 78),
 		mk(KindAI, "Fish Audio", "fishaudio", "声音克隆与语音合成平台", "克隆声音、生成多语言配音和语音素材", "用短录音创建声音克隆，并通过 Web 或 API 生成语音。", "https://fish.audio", []string{"声音克隆", "TTS"}, "regular", false, 74),
 		mk(KindAI, "Fish AI", "fishaudio", "实时语音代理平台", "搭建、测试和部署实时 voice agent", "用于构建电话和网页上的实时语音代理，支持知识库、工具和监控。", "https://fish.ai", []string{"Voice Agent", "实时语音"}, "regular", false, 73),
+		mk(KindAI, "MiniMax Code", "minimax", "AI 编码与工作代理", "快速验证小创意", "连接本地文件、终端和浏览器，把编码、资料整理和小型原型快速做成可验证结果。", "https://code.minimax.io/about", []string{"Coding Agent", "原型"}, "regular", false, 72),
 		mk(KindSubscription, "GitHub", "github", "代码托管与协作中枢", "托管仓库、PR、CI、Release 和项目协作", "仓库、PR、CI、Release 与项目管理的主要入口。", "https://github.com", []string{"代码", "CI"}, "active", false, 84),
 		mk(KindSubscription, "Cloudflare", "cloudflare", "边缘网络与个人基础设施", "管 DNS、边缘缓存和轻量服务", "DNS、Workers、缓存和轻量服务的常用入口。", "https://www.cloudflare.com", []string{"边缘", "Serverless"}, "active", false, 80),
 		mk(KindHardware, "Android Watch", "android", "小屏交互实验场", "验证小屏信息密度和可穿戴 AI 交互", "用来验证极短路径、即时信息密度和可穿戴设备上的 AI 交互。", "", []string{"Wear OS", "小屏"}, "daily", false, 70),
