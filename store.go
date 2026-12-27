@@ -415,6 +415,12 @@ func seedData() SiteData {
 	mk := func(kind, name, icon, tagline, purpose, desc, link string, tags []string, status string, highlight bool, order int) Item {
 		return Item{ID: newID(kind), Kind: kind, Name: name, Icon: icon, Tagline: tagline, Purpose: purpose, Description: desc, URL: link, Tags: tags, Status: status, Highlight: highlight, Order: order, CreatedAt: now, UpdatedAt: now}
 	}
+	withBilling := func(item Item, since, price, renewal string) Item {
+		item.Since = since
+		item.Price = price
+		item.Renewal = renewal
+		return item
+	}
 	items := []Item{
 		mk(KindAI, "Devin", "/icons/devin.svg", "AI 软件工程协作者", "拆工程任务、写代码、跑测试、处理 PR", "用于拆任务、写代码、跑测试、处理 PR 与跨仓库工程协作。", "https://devin.ai", []string{"Coding Agent", "工程协作"}, "daily", true, 100),
 		mk(KindAI, "ChatGPT", "/icons/chatgpt.svg", "通用推理与表达伙伴", "讨论想法、思考自身、深入探究、生成图片", "适合快速发散、改写、解释概念和整理复杂想法。", "https://chatgpt.com", []string{"通用", "写作", "推理"}, "daily", false, 92),
@@ -427,7 +433,9 @@ func seedData() SiteData {
 		mk(KindAI, "OpenUncensored", "/icons/openuncensored.svg", "对大陆最友好的uncensored router", "用于网络安全与色色", "一个 OpenAI 兼容 API，聚合 abliterated / uncensored 模型并按质量、速度、成本路由。", "https://openuncensored.com", []string{"Uncensored", "Model Router"}, "regular", false, 70),
 		mk(KindAI, "Grok", "/icons/grok.webp", "xAI 的 AI 助手", "涩涩用", "xAI 的通用对话与多模态助手。", "https://grok.com", []string{"xAI", "多模态"}, "regular", false, 69),
 		mk(KindService, "GitHub", "github", "代码托管与协作中枢", "托管仓库、PR、CI、Release 和项目协作", "仓库、PR、CI、Release 与项目管理的主要入口。", "https://github.com", []string{"代码", "CI"}, "active", false, 84),
-		mk(KindSubscription, "Mitce.io", "/icons/mitce.webp", "低成本优质节点提供商", "使用极致性价比的家宽和优质节点", "提供个人/家庭订阅、家宽与多地区节点，适合低成本日常网络访问。", "https://www.mitce.io", []string{"家宽", "节点"}, "active", false, 82),
+		withBilling(mk(KindSubscription, "Mitce Lite", "/icons/mitce.webp", "低成本优质节点订阅", "使用极致性价比的家宽和优质节点", "Mitce Lite 月付订阅，提供家宽与多地区节点，适合低成本日常网络访问。", "https://www.mitce.io", []string{"家宽", "节点"}, "active", false, 82), "2026-12-27", "", "2027-01-27"),
+		withBilling(mk(KindSubscription, "M Plan Go", "minimax", "MiniMax 个人订阅", "给 MiniMax Code 和 Agent 工具补充模型用量", "MiniMax 个人订阅 Go 档，覆盖文本、图像、语音和 API 使用。", "https://www.minimax.io/m-plan", []string{"MiniMax", "订阅"}, "active", false, 81), "2026-12-17", "", "2027-01-17"),
+		mk(KindSubscription, "Devin Pro", "/icons/devin.svg", "Devin 个人付费订阅", "使用更高的 Devin 模型额度与云代理能力", "Devin Pro 个人订阅，包含更高配额、前沿模型和云代理。", "https://devin.ai/pricing", []string{"Devin", "订阅"}, "active", false, 80),
 		mk(KindService, "EdgeOne Pages", "/icons/edgeone.webp", "大陆最强 Serverless", "托管面向大陆用户的 Serverless 页面和函数", "腾讯云边缘/云函数、静态托管和全栈应用部署平台，适合大陆访问加速。", "https://edgeone.cloud.tencent.com/pages/", []string{"Serverless", "边缘函数"}, "active", false, 81),
 		mk(KindService, "Cloudflare", "cloudflare", "边缘网络与个人基础设施", "管 DNS、边缘缓存和轻量服务", "DNS、Workers、缓存和轻量服务的常用入口。", "https://www.cloudflare.com", []string{"边缘", "Serverless"}, "active", false, 80),
 		mk(KindHardware, "Android Watch", "android", "小屏交互实验场", "验证小屏信息密度和可穿戴 AI 交互", "用来验证极短路径、即时信息密度和可穿戴设备上的 AI 交互。", "", []string{"Wear OS", "小屏"}, "daily", false, 70),
